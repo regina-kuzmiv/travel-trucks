@@ -1,0 +1,14 @@
+.header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background-color: var(--background-secondary);
+  padding: 28px 64px;
+}
+
+.navigation {
+  display: flex;
+  flex-direction: row;
+  padding-left: 450px;
+  gap: 32px;
+}
