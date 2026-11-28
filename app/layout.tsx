@@ -7,7 +7,7 @@ import TanStackProvider from "../components/TanStackProvider/TanStackProvider";
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["400", "600", "700"],
   variable: "--font-inter",
   display: "swap",
 });
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "TravelTrucks",
     description:
       "Explore available campers, compare features, and book your next adventure.",
-    url: `http://localhost:3000`,
+    url: `https://travel-trucks-git-main-regina11.vercel.app/`,
     images: [
       {
         url: "/img-background.jpg",

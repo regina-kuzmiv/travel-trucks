@@ -1,24 +1,40 @@
+import {
+  Camper,
+  CamperListItem,
+  CamperResponse,
+  CampersQueryParams,
+} from "@/types/campers";
 import nextServer from "./api";
 
-export type BookCamperProps = {
-  name: string;
-  email: string;
-};
-
-export async function bookCamper(newBook: BookCamperProps) {
-  const response = await nextServer.post("/booking", {
-    name: newBook.name,
-    email: newBook.email,
+export async function fetchCampers(
+  params: CampersQueryParams,
+): Promise<CamperResponse> {
+  const response = await nextServer.get<CamperResponse>("/campers", {
+    params,
   });
   return response.data;
 }
 
-// export async function bookCamper(newBook: BookCamperProps) {
-//   const response = await nextServer.post<Note>("/booking", {
-//     name: newBook.name,
-//     email: newBook.email,
-//   });
-//   return response.data;
-// }
+export async function fetchCamperById(camperId: string): Promise<Camper> {
+  const response = await nextServer.get<Camper>(`/campers/${camperId}`);
+  return response.data;
+}
 
-// потрібно задати який тип даних буле приходити у відповідб, тобто замінити тип Note
+export type BookingRequestsProps = {
+  name: string;
+  email: string;
+};
+
+export async function bookingRequests(
+  camperId: string,
+  newBooking: BookingRequestsProps,
+) {
+  const response = await nextServer.post(
+    `/campers/${camperId}/booking-requests`,
+    {
+      name: newBooking.name,
+      email: newBooking.email,
+    },
+  );
+  return response.data;
+}

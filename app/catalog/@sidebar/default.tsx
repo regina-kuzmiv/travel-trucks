@@ -1,26 +1,168 @@
-import Link from "next/link";
-import css from "./Sidebar.module.css";
+"use client";
 
-const NotesSidebar = () => {
-  const tags = ["Todo", "Work", "Personal", "Meeting", "Shopping"];
+import { useState } from "react";
+import type { FormEvent } from "react";
+import css from "./SideBar.module.css";
+import type { CampersQueryParams } from "@/types/campers";
+
+const CampersSidebar = () => {
+  const [location, setLocation] = useState("");
+  const [form, setForm] = useState<CampersQueryParams["form"]>();
+  const [transmission, setTransmission] =
+    useState<CampersQueryParams["transmission"]>();
+  const [engine, setEngine] = useState<CampersQueryParams["engine"]>();
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const filters: Partial<CampersQueryParams> = {
+      ...(location.trim() && { location: location.trim() }),
+      ...(form && { form }),
+      ...(transmission && { transmission }),
+      ...(engine && { engine }),
+    };
+
+    console.log(filters);
+  };
 
   return (
-    <ul className={css.menuList}>
-      <li className={css.menuItem}>
-        <Link href={`/notes/filter/all`} className={css.menuLink}>
-          All notes
-        </Link>
-      </li>
+    <form className={css.form} onSubmit={handleSubmit}>
+      <label htmlFor="location">Location</label>
 
-      {tags.map((tag) => (
-        <li key={tag} className={css.menuItem}>
-          <Link href={`/notes/filter/${tag}`} className={css.menuLink}>
-            {tag}
-          </Link>
-        </li>
-      ))}
-    </ul>
+      <input
+        id="location"
+        name="location"
+        type="text"
+        value={location}
+        onChange={(event) => setLocation(event.target.value)}
+        placeholder="City"
+      />
+
+      <fieldset>
+        <legend>Vehicle type</legend>
+
+        <label>
+          <input
+            type="radio"
+            name="form"
+            value="alcove"
+            checked={form === "alcove"}
+            onChange={() => setForm("alcove")}
+          />
+          Alcove
+        </label>
+
+        <label>
+          <input
+            type="radio"
+            name="form"
+            value="panel_van"
+            checked={form === "panel_van"}
+            onChange={() => setForm("panel_van")}
+          />
+          Panel van
+        </label>
+
+        <label>
+          <input
+            type="radio"
+            name="form"
+            value="integrated"
+            checked={form === "integrated"}
+            onChange={() => setForm("integrated")}
+          />
+          Fully integrated
+        </label>
+
+        <label>
+          <input
+            type="radio"
+            name="form"
+            value="semi_integrated"
+            checked={form === "semi_integrated"}
+            onChange={() => setForm("semi_integrated")}
+          />
+          Semi-integrated
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Transmission</legend>
+
+        <label>
+          <input
+            type="radio"
+            name="transmission"
+            value="automatic"
+            checked={transmission === "automatic"}
+            onChange={() => setTransmission("automatic")}
+          />
+          Automatic
+        </label>
+
+        <label>
+          <input
+            type="radio"
+            name="transmission"
+            value="manual"
+            checked={transmission === "manual"}
+            onChange={() => setTransmission("manual")}
+          />
+          Manual
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Engine</legend>
+
+        <label>
+          <input
+            type="radio"
+            name="engine"
+            value="diesel"
+            checked={engine === "diesel"}
+            onChange={() => setEngine("diesel")}
+          />
+          Diesel
+        </label>
+
+        <label>
+          <input
+            type="radio"
+            name="engine"
+            value="petrol"
+            checked={engine === "petrol"}
+            onChange={() => setEngine("petrol")}
+          />
+          Petrol
+        </label>
+
+        <label>
+          <input
+            type="radio"
+            name="engine"
+            value="hybrid"
+            checked={engine === "hybrid"}
+            onChange={() => setEngine("hybrid")}
+          />
+          Hybrid
+        </label>
+
+        <label>
+          <input
+            type="radio"
+            name="engine"
+            value="electric"
+            checked={engine === "electric"}
+            onChange={() => setEngine("electric")}
+          />
+          Electric
+        </label>
+      </fieldset>
+
+      <button type="submit">Search</button>
+    </form>
   );
 };
 
-export default NotesSidebar;
+export default CampersSidebar;

@@ -2,7 +2,7 @@ import css from "./page.module.css";
 import Image from "next/image";
 import Link from "next/link";
 
-const MainPage = () => {
+const HomePage = () => {
   return (
     <section className={css.hero}>
       <div className={css.container}>
@@ -27,4 +27,4 @@ const MainPage = () => {
   );
 };
 
-export default MainPage;
+export default HomePage;
