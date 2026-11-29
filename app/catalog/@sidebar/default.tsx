@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import type { FormEvent } from "react";
 import css from "./SideBar.module.css";
 import type { CampersQueryParams } from "@/types/campers";
@@ -12,6 +13,9 @@ const CampersSidebar = () => {
     useState<CampersQueryParams["transmission"]>();
   const [engine, setEngine] = useState<CampersQueryParams["engine"]>();
 
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -22,7 +26,20 @@ const CampersSidebar = () => {
       ...(engine && { engine }),
     };
 
-    console.log(filters);
+    const params = new URLSearchParams(searchParams.toString());
+
+    params.delete("location");
+    params.delete("form");
+    params.delete("transmission");
+    params.delete("engine");
+
+    Object.entries(filters).forEach(([key, value]) => {
+      if (value) {
+        params.set(key, String(value));
+      }
+    });
+
+    router.push(`/catalog?${params.toString()}`);
   };
 
   return (

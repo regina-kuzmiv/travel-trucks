@@ -4,6 +4,7 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { useEffect } from "react";
 
+import { useSearchParams } from "next/navigation";
 import * as services from "@/lib/api/clientApi";
 import type { CampersQueryParams } from "@/types/campers";
 import CamperList from "@/components/CampersList/CampersList";
@@ -11,8 +12,24 @@ import CamperList from "@/components/CampersList/CampersList";
 const perPage = 4;
 
 export default function Campers() {
+  // const params: Omit<CampersQueryParams, "page"> = {
+  //   perPage,
+  // };
+  const searchParams = useSearchParams();
+
+  const location = searchParams.get("location");
+  const form = searchParams.get("form");
+  const transmission = searchParams.get("transmission");
+  const engine = searchParams.get("engine");
+
   const params: Omit<CampersQueryParams, "page"> = {
     perPage,
+    ...(location ? { location } : {}),
+    ...(form ? { form: form as CampersQueryParams["form"] } : {}),
+    ...(transmission
+      ? { transmission: transmission as CampersQueryParams["transmission"] }
+      : {}),
+    ...(engine ? { engine: engine as CampersQueryParams["engine"] } : {}),
   };
 
   const {
