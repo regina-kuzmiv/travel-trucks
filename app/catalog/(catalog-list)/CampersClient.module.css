@@ -1,0 +1,25 @@
+.loadMoreBtn {
+  width: 145px;
+  height: 56px;
+
+  padding: 16px 32px;
+  border: 1px solid #dadde1;
+  border-radius: 100px;
+  background-color: #fff;
+  color: #101828;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.campersContent {
+  width: 100%;
+  min-width: 0;
+}
+
+.buttonWrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}

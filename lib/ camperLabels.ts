@@ -1,8 +1,8 @@
 export const formLabels = {
   alcove: "Alcove",
-  panel_van: "Panel van",
+  panel_van: "Panel Van",
   integrated: "Integrated",
-  semi_integrated: "Semi-integrated",
+  semi_integrated: "Semi Integrated",
 };
 
 export const engineLabels = {

@@ -3,6 +3,7 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { useEffect } from "react";
+import css from "./CampersClient.module.css";
 
 import { useSearchParams } from "next/navigation";
 import * as services from "@/lib/api/clientApi";
@@ -71,7 +72,7 @@ export default function Campers() {
   }, [isError]);
 
   return (
-    <div>
+    <div className={css.campersContent}>
       {isLoading && <p>Loading campers...</p>}
 
       {campers.length > 0 && <CamperList campers={campers} />}
@@ -81,14 +82,17 @@ export default function Campers() {
       )}
 
       {hasNextPage && (
-        <button
-          type="button"
-          onClick={() => fetchNextPage()}
-          disabled={isFetchingNextPage}
-          // className={css.loadMore}
-        >
-          {isFetchingNextPage ? "Loading..." : "Load More"}
-        </button>
+        <div className={css.buttonWrapper}>
+          <button
+            className={css.loadMoreBtn}
+            type="button"
+            onClick={() => fetchNextPage()}
+            disabled={isFetchingNextPage}
+            // className={css.loadMore}
+          >
+            {isFetchingNextPage ? "Loading..." : "Load More"}
+          </button>
+        </div>
       )}
     </div>
   );

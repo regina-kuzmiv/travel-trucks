@@ -16,15 +16,10 @@ interface CamperListProps {
 export default function CamperList({ campers }: CamperListProps) {
   console.log(campers);
   return (
-    <ul className={css.list}>
-      {campers.map((camper) => (
-        <li key={camper.id} className={css.listItem}>
-          <Link
-            href={`/catalog/${camper.id}`}
-            className={css.link}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <div className={css.container}>
+      <ul className={css.list}>
+        {campers.map((camper) => (
+          <li key={camper.id} className={css.listItem}>
             <div className={css.imgCamper}>
               <Image
                 src={camper.coverImage}
@@ -54,10 +49,19 @@ export default function CamperList({ campers }: CamperListProps) {
                 </span>
                 <span className={css.detail}>{formLabels[camper.form]}</span>
               </div>
+
+              <Link
+                href={`/catalog/${camper.id}`}
+                className={css.showMore}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Show more
+              </Link>
             </div>
-          </Link>
-        </li>
-      ))}
-    </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

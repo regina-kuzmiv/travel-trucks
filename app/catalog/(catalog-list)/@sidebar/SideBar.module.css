@@ -1,0 +1,118 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  /* gap: 16px; */
+  width: 100%;
+  /* max-width: 250px; */
+  color: #212529;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.input {
+  max-width: 312px;
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: 12px;
+  font-size: 16px;
+  border: none;
+}
+
+.input:focus {
+  border-color: #829b91;
+}
+
+.filterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: none;
+  padding: 0;
+  font-size: 16px;
+  /* margin-top: 8px; */
+}
+
+.filterTitle {
+  font-size: 16px;
+  font-weight: 400;
+  margin-bottom: 8px;
+  color: #6c717b;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.option input[type="radio"] {
+  width: 24px;
+  height: 24px;
+  accent-color: #829b91;
+  cursor: pointer;
+}
+
+.submitBtn {
+  width: 100%;
+  height: 56px;
+
+  padding: 14px 20px;
+  border: none;
+  border-radius: 100px;
+  background-color: #829b91;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.button:hover {
+  background-color: #667f75;
+}
+
+.cleatBtn {
+  width: 100%;
+  height: 56px;
+
+  padding: 14px 20px;
+  border: 1px solid #dadde1;
+  border-radius: 100px;
+  background-color: #fff;
+  color: #101828;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.buttonWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  margin-top: 48px;
+}
+.locationGroup {
+  display: flex;
+  flex-direction: column;
+
+  margin-bottom: 40px;
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.filtersTitle {
+  font-size: 20px;
+  font-weight: 600;
+}

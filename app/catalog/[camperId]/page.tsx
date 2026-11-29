@@ -15,15 +15,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { camperId } = await params;
   const camper = await fetchCamperById(camperId);
   return {
-    title: "TravelTrucks | Catalog",
-    description: "Find and rent your perfect camper",
+    title: `TravelTrucks | ${camper.name}`,
+    description: camper.description,
     openGraph: {
-      title: "TravelTrucks | Catalog",
-      description: "Find and rent your perfect camper",
+      title: `TravelTrucks | ${camper.name}`,
+      description: camper.description,
       url: `https://travel-trucks-git-main-regina11.vercel.app/catalog`,
       images: [
         {
-          url: "https://travel-trucks-git-main-regina11.vercel.app/catalog",
+          url: camper.gallery[0].original,
           width: 1200,
           height: 630,
           alt: "TravelTrucks",
