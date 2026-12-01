@@ -63,6 +63,8 @@ const CampersPage = async () => {
         return nextPage <= lastPage.totalPages ? nextPage : undefined;
       },
     });
+
+    console.log("Campers prefetch successful");
   } catch (error) {
     console.error("Campers prefetch error:", error);
   }
