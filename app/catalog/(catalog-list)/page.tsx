@@ -32,42 +32,22 @@ export async function generateMetadata(): Promise<Metadata> {
 const CampersPage = async () => {
   const queryClient = new QueryClient();
 
-  // await queryClient.prefetchInfiniteQuery({
-  //   queryKey: ["campers", { perPage: 4 }],
-  //   initialPageParam: 1,
+  await queryClient.prefetchInfiniteQuery({
+    queryKey: ["campers", { perPage: 4 }],
+    initialPageParam: 1,
 
-  //   queryFn: () =>
-  //     fetchCampers({
-  //       page: 1,
-  //       perPage: 4,
-  //     }),
+    queryFn: () =>
+      fetchCampers({
+        page: 1,
+        perPage: 4,
+      }),
 
-  //   getNextPageParam: (lastPage) => {
-  //     const nextPage = lastPage.page + 1;
+    getNextPageParam: (lastPage) => {
+      const nextPage = lastPage.page + 1;
 
-  //     return nextPage <= lastPage.totalPages ? nextPage : undefined;
-  //   },
-  // });
-
-  try {
-    await queryClient.prefetchInfiniteQuery({
-      queryKey: ["campers", { perPage: 4 }],
-      initialPageParam: 1,
-      queryFn: () =>
-        fetchCampers({
-          page: 1,
-          perPage: 4,
-        }),
-      getNextPageParam: (lastPage) => {
-        const nextPage = lastPage.page + 1;
-        return nextPage <= lastPage.totalPages ? nextPage : undefined;
-      },
-    });
-
-    console.log("Campers prefetch successful");
-  } catch (error) {
-    console.error("Campers prefetch error:", error);
-  }
+      return nextPage <= lastPage.totalPages ? nextPage : undefined;
+    },
+  });
 
   return (
     <Suspense fallback={<div>Loading campers...</div>}>
