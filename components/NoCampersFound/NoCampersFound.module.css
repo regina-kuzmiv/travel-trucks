@@ -57,39 +57,7 @@
   transition: background-color 0.2s ease;
 }
 
-.clearBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-
-  box-sizing: border-box;
-  flex-shrink: 0;
-  width: 192px;
-  height: 56px;
-  padding: 14px 20px;
-  border: 1px solid #dadde1;
-  border-radius: 100px;
-  background-color: #fff;
-  color: #101828;
-  font-family: inherit;
-  font-size: 16px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.clearBtn:hover,
-.clearBtn:focus {
-  border-color: #6d7b75;
-  transition: background-color 0.2s ease;
-}
-
 .buttonWrapper {
-  display: flex;
-  flex-direction: row;
-  gap: 16px;
-
   padding-top: 43px;
 }
 

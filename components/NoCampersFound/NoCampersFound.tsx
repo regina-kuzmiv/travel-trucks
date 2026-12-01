@@ -1,26 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import css from "./NoCampersFound.module.css";
 import { GrClose } from "react-icons/gr";
 
 export default function NoCampersFound() {
   const router = useRouter();
-  const searchParams = useSearchParams();
 
   const handleClearFilters = () => {
-    const params = new URLSearchParams(searchParams.toString());
-
-    params.delete("location");
-    params.delete("form");
-    params.delete("transmission");
-    params.delete("engine");
-
-    router.push(`/catalog?${params.toString()}`);
-  };
-
-  const handleGoToCatalog = () => {
     router.push("/catalog");
   };
 
@@ -46,17 +34,8 @@ export default function NoCampersFound() {
       <div className={css.buttonWrapper}>
         <button
           type="button"
-          className={css.clearBtn}
-          onClick={handleClearFilters}
-        >
-          <GrClose />
-          Clear filters
-        </button>
-
-        <button
-          type="button"
           className={css.submitBtn}
-          onClick={handleGoToCatalog}
+          onClick={handleClearFilters}
         >
           View all campers
         </button>
