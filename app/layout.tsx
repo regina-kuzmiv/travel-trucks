@@ -38,7 +38,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="uk">
+    <html lang="en">
       <body className={`${inter.variable}`}>
         <TanStackProvider>
           <Header />

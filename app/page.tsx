@@ -12,6 +12,7 @@ const HomePage = () => {
           width={1788}
           height={864}
           alt="Travel truck"
+          priority
         ></Image>
         <div className={css.text}>
           <h1 className={css.title}>Campers of your dreams</h1>

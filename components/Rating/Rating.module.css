@@ -1,0 +1,14 @@
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.filledStar {
+  color: #ffc531;
+}
+
+.emptyStar {
+  color: #dadde1;
+  border-color: transparent;
+}

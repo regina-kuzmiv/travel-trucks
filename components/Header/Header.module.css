@@ -12,3 +12,8 @@
   padding-left: 450px;
   gap: 32px;
 }
+
+.navItem:hover,
+.navItem:focus {
+  color: #829b91;
+}

@@ -13,6 +13,11 @@
   transition: background-color 0.2s ease;
 }
 
+.loadMoreBtn:hover,
+.loadMoreBtn:focus {
+  border-color: #6d7b75;
+}
+
 .campersContent {
   width: 100%;
   min-width: 0;

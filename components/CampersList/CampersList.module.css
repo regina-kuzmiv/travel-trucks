@@ -64,9 +64,13 @@
 }
 
 .detail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
   padding: 12px 18px;
   border-radius: 100px;
-  background-color: #f2f4f7;
+  background-color: #dadde1;
   font-size: 16px;
   font-weight: 500;
 }
@@ -86,6 +90,37 @@
   /* height: 56px; */
 }
 
-.link:hover {
-  /* background-color: #0b5ed7; */
+.showMore:hover,
+.showMore:focus {
+  background-color: #6d7b75;
+  transition: background-color 0.2s ease;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.starIcon {
+  color: #ffc531;
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.rating,
+.location {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.camperHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }

@@ -1,22 +1,25 @@
-"use client";
+import Image from "next/image";
+import css from "./not-found.module.css";
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-
-const NotFound = () => {
-  const router = useRouter();
-
-  useEffect(() => {
-    const timer = setTimeout(() => router.push("/"), 3000);
-    return () => clearTimeout(timer);
-  }, [router]);
-
+export default function NoCampersFound() {
   return (
-    <div>
-      <h1>404 - Сторінку не знайдено</h1>
-      <p>Вас буде перенаправлено на головну через кілька секунд…</p>
-    </div>
-  );
-};
+    <section className={css.container}>
+      <Image
+        src="/no-found.png"
+        alt="No campers found"
+        width={488}
+        height={463}
+        className={css.image}
+      />
 
-export default NotFound;
+      <div className={css.content}>
+        <h2 className={css.title}>404 | Page Not Found</h2>
+
+        <p className={css.description}>
+          Sorry, the page you are looking for doesn`t exist or may have been
+          moved. Please check the URL or return to the homepage.
+        </p>
+      </div>
+    </section>
+  );
+}

@@ -10,12 +10,12 @@ import * as services from "@/lib/api/clientApi";
 import type { CampersQueryParams } from "@/types/campers";
 import CamperList from "@/components/CampersList/CampersList";
 
+import Loader from "@/components/Loader/Loader";
+import NoCampersFound from "@/components/NoCampersFound/NoCampersFound";
+
 const perPage = 4;
 
 export default function Campers() {
-  // const params: Omit<CampersQueryParams, "page"> = {
-  //   perPage,
-  // };
   const searchParams = useSearchParams();
 
   const location = searchParams.get("location");
@@ -38,7 +38,7 @@ export default function Campers() {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-    isLoading,
+    isFetching,
     isError,
   } = useInfiniteQuery({
     queryKey: ["campers", params],
@@ -73,13 +73,11 @@ export default function Campers() {
 
   return (
     <div className={css.campersContent}>
-      {isLoading && <p>Loading campers...</p>}
+      {isFetching && <Loader />}
 
       {campers.length > 0 && <CamperList campers={campers} />}
 
-      {!isLoading && campers.length === 0 && !isError && (
-        <p>No campers found.</p>
-      )}
+      {!isFetching && campers.length === 0 && !isError && <NoCampersFound />}
 
       {hasNextPage && (
         <div className={css.buttonWrapper}>
@@ -88,7 +86,6 @@ export default function Campers() {
             type="button"
             onClick={() => fetchNextPage()}
             disabled={isFetchingNextPage}
-            // className={css.loadMore}
           >
             {isFetchingNextPage ? "Loading..." : "Load More"}
           </button>

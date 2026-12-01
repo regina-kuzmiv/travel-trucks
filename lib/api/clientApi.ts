@@ -3,6 +3,7 @@ import {
   CamperListItem,
   CamperResponse,
   CampersQueryParams,
+  Review,
 } from "@/types/campers";
 import nextServer from "./api";
 
@@ -36,5 +37,10 @@ export async function bookingRequests(
       email: newBooking.email,
     },
   );
+  return response.data;
+}
+
+export async function fetchCamperReviews(camperId: string): Promise<Review[]> {
+  const response = await nextServer.get(`/campers/${camperId}/reviews`);
   return response.data;
 }

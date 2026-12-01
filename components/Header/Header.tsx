@@ -11,10 +11,10 @@ const Header = () => {
 
       <nav aria-label="Main Navigation">
         <ul className={css.navigation}>
-          <li>
+          <li className={css.navItem}>
             <Link href="/">Home</Link>
           </li>
-          <li>
+          <li className={css.navItem}>
             <Link href="/catalog">Catalog</Link>
           </li>
         </ul>

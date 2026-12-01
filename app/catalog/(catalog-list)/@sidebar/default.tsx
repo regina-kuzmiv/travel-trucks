@@ -4,7 +4,9 @@ import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { FormEvent } from "react";
 import css from "./SideBar.module.css";
+import { GrClose } from "react-icons/gr";
 import type { CampersQueryParams } from "@/types/campers";
+import { ImMap2 } from "react-icons/im";
 
 const CampersSidebar = () => {
   const [location, setLocation] = useState("");
@@ -32,6 +34,7 @@ const CampersSidebar = () => {
     params.delete("form");
     params.delete("transmission");
     params.delete("engine");
+    params.delete("page");
 
     Object.entries(filters).forEach(([key, value]) => {
       if (value) {
@@ -42,6 +45,15 @@ const CampersSidebar = () => {
     router.push(`/catalog?${params.toString()}`);
   };
 
+  const handleClear = () => {
+    setLocation("");
+    setForm(undefined);
+    setTransmission(undefined);
+    setEngine(undefined);
+
+    router.push("/catalog");
+  };
+
   return (
     <form className={css.form} onSubmit={handleSubmit}>
       <div className={css.locationGroup}>
@@ -49,15 +61,19 @@ const CampersSidebar = () => {
           Location
         </label>
 
-        <input
-          className={css.input}
-          id="location"
-          name="location"
-          type="text"
-          value={location}
-          onChange={(event) => setLocation(event.target.value)}
-          placeholder="Kyiv"
-        />
+        <div className={css.inputWrapper}>
+          <ImMap2 className={css.locationIcon} />
+
+          <input
+            className={css.input}
+            id="location"
+            name="location"
+            type="text"
+            value={location}
+            onChange={(event) => setLocation(event.target.value)}
+            placeholder="Kyiv"
+          />
+        </div>
       </div>
 
       <div className={css.filters}>
@@ -191,7 +207,8 @@ const CampersSidebar = () => {
           Search
         </button>
 
-        <button type="submit" className={css.cleatBtn}>
+        <button type="button" className={css.clearBtn} onClick={handleClear}>
+          <GrClose />
           Clear filters
         </button>
       </div>

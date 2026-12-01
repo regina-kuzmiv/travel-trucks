@@ -7,7 +7,13 @@ import {
   formLabels,
   transmissionLabels,
   engineLabels,
-} from "@/lib/ camperLabels";
+} from "@/lib/camperLabels";
+import { FaStar } from "react-icons/fa6";
+import { ImMap2 } from "react-icons/im";
+// import { FaGasPump } from "react-icons/fa6";
+import { PiGasPumpLight } from "react-icons/pi";
+import { BsDiagram3 } from "react-icons/bs";
+import { IoCarSportOutline } from "react-icons/io5";
 
 interface CamperListProps {
   campers: CamperListItem[];
@@ -31,23 +37,41 @@ export default function CamperList({ campers }: CamperListProps) {
             </div>
 
             <div className={css.content}>
-              <div className={css.titleWrapper}>
-                <h2 className={css.title}>{camper.name}</h2>
-                <p className={css.price}>€{camper.price}</p>
-              </div>
+              <div className={css.camperHeader}>
+                <div className={css.titleWrapper}>
+                  <h2 className={css.title}>{camper.name}</h2>
+                  <span className={css.price}>€{camper.price}</span>
+                </div>
 
-              <p className={css.location}>{camper.location}</p>
+                <div className={css.info}>
+                  <div className={css.rating}>
+                    <FaStar className={css.starIcon} />
+                    <span>{camper.rating}</span>
+                    <span>({camper.totalReviews} Reviews)</span>
+                  </div>
+
+                  <div className={css.location}>
+                    <ImMap2 />
+                    <span>{camper.location}</span>
+                  </div>
+                </div>
+              </div>
 
               <p className={css.description}>{camper.description}</p>
 
               <div className={css.details}>
                 <span className={css.detail}>
+                  <PiGasPumpLight />
                   {engineLabels[camper.engine]}
                 </span>
                 <span className={css.detail}>
+                  <BsDiagram3 />
                   {transmissionLabels[camper.transmission]}
                 </span>
-                <span className={css.detail}>{formLabels[camper.form]}</span>
+                <span className={css.detail}>
+                  <IoCarSportOutline />
+                  {formLabels[camper.form]}
+                </span>
               </div>
 
               <Link
