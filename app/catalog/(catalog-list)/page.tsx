@@ -49,6 +49,24 @@ const CampersPage = async () => {
   //   },
   // });
 
+  try {
+    await queryClient.prefetchInfiniteQuery({
+      queryKey: ["campers", { perPage: 4 }],
+      initialPageParam: 1,
+      queryFn: () =>
+        fetchCampers({
+          page: 1,
+          perPage: 4,
+        }),
+      getNextPageParam: (lastPage) => {
+        const nextPage = lastPage.page + 1;
+        return nextPage <= lastPage.totalPages ? nextPage : undefined;
+      },
+    });
+  } catch (error) {
+    console.error("Campers prefetch error:", error);
+  }
+
   return (
     <Suspense fallback={<div>Loading campers...</div>}>
       <HydrationBoundary state={dehydrate(queryClient)}>
