@@ -5,7 +5,7 @@ import {
 } from "@tanstack/react-query";
 import { fetchCamperById } from "@/lib/api/serverApi";
 import CamperDetailsClient from "./Camper.client";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 
 type Props = {
   params: Promise<{ camperId: string }>;
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: `TravelTrucks | ${camper.name}`,
       description: camper.description,
-      url: `https://travel-trucks-git-main-regina11.vercel.app/catalog`,
+      url: `https://travel-trucks-regina11.vercel.app/catalog/${camper.id}`,
       images: [
         {
           url: camper.gallery[0].original,

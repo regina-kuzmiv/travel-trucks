@@ -1,9 +1,7 @@
 .form {
   display: flex;
   flex-direction: column;
-  /* gap: 16px; */
   width: 100%;
-  /* max-width: 250px; */
   color: #212529;
 }
 
@@ -32,7 +30,6 @@
   border: none;
   padding: 0;
   font-size: 16px;
-  /* margin-top: 8px; */
 }
 
 .filterTitle {

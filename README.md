@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TravelTrucks
 
-## Getting Started
+TravelTrucks is a camper rental web application that allows users to explore available campers, filter them by different characteristics, view detailed information, read reviews, and submit booking requests.
 
-First, run the development server:
+## Features
 
-```bash
+- Browse available campers
+- Filter campers by location, vehicle type, transmission, and engine
+- Load more campers
+- View detailed camper information
+- Browse camper photo galleries
+- Read customer reviews
+- Submit booking requests
+
+## Technologies
+
+- Next.js
+- React
+- TypeScript
+- CSS Modules
+- TanStack Query
+- Axios
+- Yup
+- Swiper
+- React Icons
+- React Hot Toast
+
+## Installation
+
+1. Clone the repository:
+
+git clone YOUR_REPOSITORY_URL
+
+2. Navigate to the project directory:
+
+cd travel-trucks
+
+3. Install dependencies:
+
+npm install
+
+4. Create an .env file in the project root and add:
+
+NEXT_PUBLIC_API_URL=https://campers-api.goit.study
+
+5. Run the development server:
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+6. Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To create a production build:
 
-## Learn More
+npm run build
 
-To learn more about Next.js, take a look at the following resources:
+## Demo
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+[Live Demo](https://travel-trucks-regina11.vercel.app/)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Author
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Kuzmiv Rehina

@@ -1,6 +1,5 @@
 import {
   Camper,
-  CamperListItem,
   CamperResponse,
   CampersQueryParams,
   Review,

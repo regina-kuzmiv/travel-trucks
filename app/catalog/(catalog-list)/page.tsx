@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: "TravelTrucks | Catalog",
       description: "Find and rent your perfect camper",
-      url: `https://travel-trucks-git-main-regina11.vercel.app/catalog`,
+      url: `https://travel-trucks-regina11.vercel.app/catalog`,
       images: [
         {
           url: "/img-background.jpg",

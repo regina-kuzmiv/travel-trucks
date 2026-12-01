@@ -8,7 +8,7 @@ import css from "./Camper.client.module.css";
 import CamperGallery from "@/components/CamperGallery/CamperGallery";
 import { amenityLabels, formLabels } from "@/lib/camperLabels";
 import BookingForm from "@/components/BookingForm/BookingForm";
-import Rating from "@/components/Rating/Rating";
+
 import { ImMap2 } from "react-icons/im";
 import { FaStar } from "react-icons/fa6";
 import ReviewsSection from "@/components/Reviews/Reviews";

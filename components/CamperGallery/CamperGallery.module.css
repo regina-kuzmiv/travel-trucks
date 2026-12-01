@@ -11,11 +11,6 @@
   border-radius: 10px;
 }
 
-/* .mainSwiper :global(.swiper-button-next),
-.mainSwiper :global(.swiper-button-prev) {
-  display: none;
-} */
-
 .gallerySlide {
   position: relative;
   width: 100%;

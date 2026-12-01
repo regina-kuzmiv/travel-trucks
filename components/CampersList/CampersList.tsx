@@ -8,9 +8,9 @@ import {
   transmissionLabels,
   engineLabels,
 } from "@/lib/camperLabels";
+
 import { FaStar } from "react-icons/fa6";
 import { ImMap2 } from "react-icons/im";
-// import { FaGasPump } from "react-icons/fa6";
 import { PiGasPumpLight } from "react-icons/pi";
 import { BsDiagram3 } from "react-icons/bs";
 import { IoCarSportOutline } from "react-icons/io5";

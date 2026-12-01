@@ -1,5 +1,5 @@
 import css from "./Rating.module.css";
-import { FaStar, FaRegStarHalfStroke, FaRegStar } from "react-icons/fa6";
+import { FaStar } from "react-icons/fa6";
 
 type RatingProps = {
   value: number;
@@ -12,10 +12,6 @@ const Rating = ({ value }: RatingProps) => {
     if (value >= starNumber) {
       return <FaStar key={starNumber} className={css.filledStar} />;
     }
-
-    // if (value >= starNumber - 0.5) {
-    //   return <FaRegStarHalfStroke key={starNumber} className={css.halfStar} />;
-    // }
 
     return <FaStar key={starNumber} className={css.emptyStar} />;
   });

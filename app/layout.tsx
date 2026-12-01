@@ -13,7 +13,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://travel-trucks-5ytyv1hrg-regina11.vercel.app/"),
+  metadataBase: new URL("https://travel-trucks-regina11.vercel.app/"),
   title: "TravelTrucks",
   description:
     "Explore available campers, compare features, and book your next adventure.",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: "TravelTrucks",
     description:
       "Explore available campers, compare features, and book your next adventure.",
-    url: `https://travel-trucks-5ytyv1hrg-regina11.vercel.app/`,
+    url: `https://travel-trucks-regina11.vercel.app/`,
     images: [
       {
         url: "/img-background.jpg",
