@@ -6,7 +6,7 @@ const Header = () => {
   return (
     <header className={css.header}>
       <Link href="/">
-        <Image src="/logo.svg" alt="Logo" width={136} height={16} />
+        <Image src="/logo-page.svg" alt="Logo" width={136} height={16} />
       </Link>
 
       <nav aria-label="Main Navigation">
